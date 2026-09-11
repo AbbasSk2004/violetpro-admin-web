@@ -5,6 +5,7 @@ export const UPLOAD_MODULES = {
   gallery: 'gallery',
   mission: 'mission',
   vision: 'vision',
+  testimonials: 'testimonials',
   productCategories: 'product-categories',
   products: 'products',
   about: 'about',
@@ -32,6 +33,7 @@ export const ROUTE_PATHS = {
   productCategories: '/product-categories',
   products: '/products',
   contactMessages: '/contact-messages',
+  testimonials: '/testimonials',
 } as const;
 
 export const USER_TYPE_LABELS: Record<UserType, string> = {

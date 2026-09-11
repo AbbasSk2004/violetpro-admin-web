@@ -18,6 +18,7 @@ import VisionPage from '@/pages/vision_page';
 import ProductCategoriesPage from '@/pages/product_categories_page';
 import ProductsPage from '@/pages/products_page';
 import ContactMessagesPage from '@/pages/contact_messages_page';
+import TestimonialsPage from '@/pages/testimonials_page';
 import NotFoundPage from '@/pages/not_found_page';
 
 export const router = createBrowserRouter([
@@ -47,6 +48,7 @@ export const router = createBrowserRouter([
       { path: 'product-categories', element: <RequirePermission permission="view product_categories"><ProductCategoriesPage /></RequirePermission> },
       { path: 'products', element: <RequirePermission permission="view products"><ProductsPage /></RequirePermission> },
       { path: 'contact-messages', element: <RequirePermission permission="view contact"><ContactMessagesPage /></RequirePermission> },
+      { path: 'testimonials', element: <RequirePermission permission="view testimonials"><TestimonialsPage /></RequirePermission> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

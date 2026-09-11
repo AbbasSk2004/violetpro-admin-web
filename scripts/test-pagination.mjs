@@ -27,7 +27,7 @@ async function main() {
   // 2. Multi-page slicing: find an endpoint with >5 rows so page 2 is
   //    guaranteed non-empty; verify it returns exactly per_page records.
   const counts = {};
-  for (const name of ['users', 'companies', 'company-info', 'about', 'services', 'impacts', 'faq', 'gallery', 'mission', 'vision', 'product-categories', 'products', 'contact-messages']) {
+  for (const name of ['users', 'companies', 'company-info', 'about', 'services', 'impacts', 'faq', 'gallery', 'mission', 'vision', 'product-categories', 'products', 'contact-messages', 'testimonials']) {
     counts[name] = (await get(`/${name}?per_page=500`)).body?.meta?.total ?? 0;
   }
   const multiPage = Object.entries(counts).filter(([, n]) => n > 5).sort((a, b) => b[1] - a[1]);
@@ -117,6 +117,7 @@ async function main() {
     ['product-categories', '/product-categories?page=1&per_page=4'],
     ['products', '/products?page=1&per_page=4'],
     ['contact-messages', '/contact-messages?page=1&per_page=4'],
+    ['testimonials', '/testimonials?page=1&per_page=4'],
   ]) {
     r = await get(path);
     const ok = r.status === 200 && Array.isArray(r.body?.data)

@@ -221,6 +221,17 @@ export const NAV_GROUPS: NavGroup[] = [
           </>
         ),
       },
+      {
+        label: 'Testimonials',
+        path: ROUTE_PATHS.testimonials,
+        permission: 'view testimonials',
+        icon: icon(
+          <>
+            <path d="M6.5 17h3l2-4V8H5v5h3z" />
+            <path d="M15.5 17h3l2-4V8H14v5h3z" />
+          </>
+        ),
+      },
     ],
   },
   {

@@ -4,6 +4,8 @@ export type UserType = 'super admin' | 'admin employee' | 'admin company' | 'emp
 
 export type ContactMessageStatus = 'new' | 'read' | 'replied';
 
+export type TestimonialStatus = 'pending' | 'active';
+
 export interface Permission {
   permissions_id: number;
   permissions_name: string;
@@ -180,6 +182,20 @@ export interface ContactMessage {
   subject: string;
   message: string;
   status: ContactMessageStatus;
+  created_at: string;
+}
+
+export interface Testimonial {
+  testimonials_id: number;
+  companiesinfo_id: number;
+  company_id: number | null;
+  client_name: string;
+  email: string;
+  phone_number: string | null;
+  testimonial: string;
+  client_image: string | null;
+  rating: number;
+  status: TestimonialStatus;
   created_at: string;
 }
 

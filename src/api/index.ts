@@ -13,6 +13,7 @@ import { visionApi } from './vision';
 import { productCategoriesApi } from './product_categories';
 import { productsApi } from './products';
 import { contactMessagesApi } from './contact_messages';
+import { testimonialsApi } from './testimonials';
 import { uploadsApi } from './uploads';
 
 // Barrel: every domain module reuses the SINGLE ApiClient (no duplicated
@@ -41,5 +42,6 @@ export const api = {
   productCategories: productCategoriesApi,
   products: productsApi,
   contactMessages: contactMessagesApi,
+  testimonials: testimonialsApi,
   uploads: uploadsApi,
 };
