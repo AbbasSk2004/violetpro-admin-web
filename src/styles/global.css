@@ -432,6 +432,10 @@ body {
 .vp-badge-read { background: var(--vp-hover); color: var(--vp-muted); }
 .vp-badge-replied { background: var(--vp-gold); color: var(--vp-navy); }
 
+/* Actionable table-cell links: email → mailto, phone → WhatsApp */
+.vp-link { color: var(--vp-blue); text-decoration: none; font-weight: 600; }
+.vp-link:hover { color: var(--vp-accent); text-decoration: underline; }
+
 .vp-switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
 .vp-switch input { position: absolute; opacity: 0; }
 .vp-switch-track {

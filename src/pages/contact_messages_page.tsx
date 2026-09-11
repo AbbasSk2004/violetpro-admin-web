@@ -15,9 +15,16 @@ const STATUS_OPTIONS: { value: ContactMessageStatus; label: string }[] = [
   { value: 'replied', label: 'Replied' },
 ];
 
+// WhatsApp deep links need a bare digit string (country code included, no
+// "+", spaces or dashes). An empty result → render plain text rather than a
+// wa.me link that goes nowhere.
+function toWhatsAppNumber(phone: string): string {
+  return phone.replace(/\D/g, '');
+}
+
 export default function ContactMessagesPage() {
   const { user } = useAuth();
-  const { hasPermission, isSuperAdmin } = usePermissions();
+  const { hasPermission } = usePermissions();
   const { sites, selectedCompanyId } = useCompanyScope();
   const toast = useToast();
 
@@ -29,10 +36,10 @@ export default function ContactMessagesPage() {
   const [error, setError] = useState<string | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<ContactMessage | null>(null);
 
-  // Status changes are super-admin-only: the route is gated on an
-  // `edit contact` permission that does not exist in the catalog (legacy
-  // parity — deliberately preserved).
-  const canChangeStatus = isSuperAdmin();
+  // Status changes are gated on `edit contact` (super admins bypass; platform
+  // and tenant roles pass when granted it). The backend re-checks the same
+  // permission and enforces tenancy, so this only governs which control shows.
+  const canChangeStatus = hasPermission('edit contact');
 
   // Legacy contact.php: the inbox honors the company selector
   // (getContactFilter / getContactUserFilter).
@@ -106,14 +113,32 @@ export default function ContactMessagesPage() {
     {
       key: 'email',
       header: 'Email',
-      render: (row) => row.email,
+      render: (row) => (
+        <a className="vp-link" href={`mailto:${row.email}`}>
+          {row.email}
+        </a>
+      ),
       sortValue: (row) => row.email,
       searchValue: (row) => row.email,
     },
     {
       key: 'phone',
       header: 'Phone',
-      render: (row) => row.phone,
+      render: (row) => {
+        const wa = toWhatsAppNumber(row.phone);
+        return wa ? (
+          <a
+            className="vp-link"
+            href={`https://wa.me/${wa}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {row.phone}
+          </a>
+        ) : (
+          row.phone
+        );
+      },
       sortValue: (row) => row.phone,
       searchValue: (row) => row.phone,
     },
@@ -203,9 +228,9 @@ export default function ContactMessagesPage() {
         <div>
           <h1 className="vp-page-title">Contact Messages</h1>
           <p className="vp-page-subtitle">
-            Inbox of public-site inquiries.
+            Inbox of portfolio client inquiries.
             {!canChangeStatus && user && (
-              <> Status changes require a super admin.</>
+              <> You have read-only access to message statuses.</>
             )}
           </p>
         </div>
